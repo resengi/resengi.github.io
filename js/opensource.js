@@ -8,6 +8,7 @@
   // loading state (spinner only, the iframe boots on intersection).
   for (var i = 0; i < cards.length; i++) {
     renderInitialLoading(cards[i]);
+    fillVersion(cards[i]);
   }
 
   // A demo is considered successfully loaded only when the embedded
@@ -122,7 +123,9 @@
     clearTimer(card);
 
     var iframe = document.createElement('iframe');
-    iframe.src = '/flutter-examples/?demo=' + card.dataset.slug;
+    // The package's repository deploys its demo to GitHub Pages, which
+    // serves it here.
+    iframe.src = '/' + card.dataset.name + '/';
     iframe.title = card.dataset.name + ' interactive demo';
 
     // `load` only means some document loaded. That could still be a
@@ -144,6 +147,23 @@
     card._failureTimer = setTimeout(function () {
       renderFailed(card);
     }, 8000);
+  }
+
+  // Shows the version pub.dev lists in the card's label, which stays empty
+  // (and hidden) if pub.dev can't be reached.
+  function fillVersion(card) {
+    var label = card.querySelector('.demo-card-version');
+    fetch('https://pub.dev/api/packages/' + encodeURIComponent(card.dataset.name))
+      .then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      })
+      .then(function (info) {
+        label.textContent = 'v' + info.latest.version;
+      })
+      .catch(function (error) {
+        console.warn('No pub.dev version for ' + card.dataset.name + ':', error);
+      });
   }
 
   function clearTimer(card) {

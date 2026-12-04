@@ -22,11 +22,11 @@ Resengi is a software development and AI engineering studio built on radical fin
 
 ### Interactive demos
 
-- [hand_drawn_toolkit](https://pub.dev/packages/hand_drawn_toolkit): Lightweight Flutter package for rendering hand-drawn, sketchy lines, borders, and containers. MIT licensed.
-- [hand_drawn_analytics](https://pub.dev/packages/hand_drawn_analytics): A bridge that runs typed analytics_toolkit queries and renders the results through hand_drawn_toolkit charts, tables, and dashboard cards. MIT licensed.
-- [page_turn_animation](https://pub.dev/packages/page_turn_animation): Realistic page turn/curl animation effect for transitioning between content using captured images. MIT licensed.
-- [recurrence_kit](https://pub.dev/packages/recurrence_kit): Standalone recurrence rule system with data models, computation engine, and picker UI widget. MIT licensed.
-- [flip_calendar](https://pub.dev/packages/flip_calendar): Customizable calendar widget with page-turn animations and swipe gesture navigation. MIT licensed.
+- [hand_drawn_toolkit](https://pub.dev/packages/hand_drawn_toolkit): Hand-drawn, sketchy Flutter widgets: containers, dividers, text fields, notebook pages, tables, and bar, line and scatter charts. MIT licensed.
+- [hand_drawn_analytics](https://pub.dev/packages/hand_drawn_analytics): Bridges analytics_toolkit queries onto hand_drawn_toolkit charts and tables: runs the query, maps the result, and defaults only what you leave unset. MIT licensed.
+- [page_turn_animation](https://pub.dev/packages/page_turn_animation): Realistic page turn, curl and flip for Flutter: a drop-in view for books, notepads and calendars, with drag to turn, any hinge and an open-book layout. MIT licensed.
+- [recurrence_kit](https://pub.dev/packages/recurrence_kit): A standalone recurrence rule system with data models, computation engine, and picker UI widget. MIT licensed.
+- [flip_calendar](https://pub.dev/packages/flip_calendar): A customizable calendar widget with page-turn animations and swipe gesture navigation. MIT licensed.
 
 ### Additional projects
 

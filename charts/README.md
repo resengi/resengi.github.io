@@ -20,13 +20,13 @@ flutter pub get
 To preview the chart bundle locally before pushing:
 
 ```bash
-flutter build web --release --output=../flutter-charts
+flutter build web --release --no-web-resources-cdn --output=../flutter-charts
 ```
 
 This drops the compiled bundle at the repo root in `flutter-charts/`,
-the same path CI produces. Serve the repo root with any static server
-(e.g. `python3 -m http.server`) and open `/financials.html` to see
-the iframe load the local bundle.
+the path the deployed site serves it from. Serve the repo root with
+any static server (e.g. `python3 -m http.server`) and open
+`/financials.html` to see the iframe load the local bundle.
 
 The `../flutter-charts/` directory is gitignored, it is for local
 preview only. Do not commit it. Pushing `charts/lib/` changes is

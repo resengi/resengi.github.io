@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /flutter-charts/
-Disallow: /flutter-examples/
 
 Sitemap: https://www.resengi.io/sitemap.xml

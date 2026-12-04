@@ -3,8 +3,8 @@ description: Live hand-drawn charts for the Resengi Financials page.
 publish_to: none
 
 environment:
-  sdk: ^3.10.1
-  flutter: ">=3.27.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 flutter:
   uses-material-design: true
@@ -14,7 +14,9 @@ dependencies:
     sdk: flutter
   
   analytics_toolkit: ^0.2.0
-  hand_drawn_analytics: ^0.1.1
+  hand_drawn_analytics: ^0.2.0
+  hand_drawn_toolkit: ^0.6.0
+  material_ui: ^1.11.1
 
   csv: ^8.0.0
   http: ^1.6.0

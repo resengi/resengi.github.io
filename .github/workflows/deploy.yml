@@ -1,69 +1,67 @@
-name: Build and commit Flutter output
+name: Deploy
 
+# Builds the site, its Flutter project included, and deploys it to GitHub
+# Pages from main. Pull requests run the build without deploying.
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
-env:
-  GIT_CONFIG_COUNT: 1
-  GIT_CONFIG_KEY_0: safe.directory
-  GIT_CONFIG_VALUE_0: '*'
-
 concurrency:
-  group: deploy-${{ github.ref }}
-  cancel-in-progress: false
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
-    name: Build and push
+    name: Build
     runs-on: ubuntu-latest
-    # Pinned Flutter version. Bump when you upgrade locally.
-    container: instrumentisto/flutter:3.41.5
-
-    environment: release
-
-    # Skip when the bot is the one who just pushed, so its own commit
-    # doesn't trigger another build of the same output.
-    if: github.actor != 'resengi-release-bot[bot]'
+    permissions:
+      contents: read
 
     steps:
-      - name: Generate app token
-        id: app-token
-        uses: actions/create-github-app-token@v1
-        with:
-          app-id: ${{ vars.RELEASE_APP_ID }}
-          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+      - uses: actions/checkout@v7
 
-      - uses: actions/checkout@v4
+      # The commit the Dart team's publish workflow pins (v4.4).
+      - uses: flutter-actions/setup-flutter@6e2468fd827c4a7337cd4b835a6049b78bc0bd1f
         with:
-          token: ${{ steps.app-token.outputs.token }}
+          # Pinned Flutter version. Bump when you upgrade locally.
+          version: 3.50.1
+
+      # Every tracked file is served except the Flutter source and the
+      # repository's own files.
+      - name: Copy the static files
+        run: |
+          mkdir _site
+          git ls-files -z -- ':(exclude)charts' \
+            ':(exclude).github' ':(exclude).gitignore' ':(exclude)README.md' \
+            | xargs -0 cp --parents -t _site
 
       - name: Build charts/
         working-directory: charts
         run: |
           flutter pub get
-          flutter build web --release --output=../flutter-charts
+          flutter build web --release --no-web-resources-cdn \
+            --output=../_site/flutter-charts
 
-      - name: Build examples/
-        working-directory: examples
-        run: |
-          flutter pub get
-          flutter build web --release --output=../flutter-examples
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          # Serves .well-known/.
+          include-hidden-files: true
 
-      - name: Commit build output to main
-        run: |
-          git config user.name "resengi-release-bot[bot]"
-          git config user.email "resengi-release-bot[bot]@users.noreply.github.com"
+  deploy:
+    name: Deploy
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
-          # Force-add: flutter-charts/ and flutter-examples/ are gitignored
-          # so devs don't commit local builds. CI commits them intentionally.
-          git add -f flutter-charts flutter-examples
-
-          if git diff --cached --quiet; then
-            echo "::notice::No build output changes. Nothing to commit."
-            exit 0
-          fi
-
-          git commit -m "chore: rebuild Flutter web output [skip ci]"
-          git push origin HEAD:main
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,6 +1,6 @@
 import 'package:analytics_toolkit/analytics_toolkit.dart'
     show BucketKey, StringBucketKey, EnumBucketKey;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:hand_drawn_toolkit/hand_drawn_toolkit.dart' show GridConfig;
 
 /// Visual theme for the charts: colors, sizing, typography, and the shared grid
