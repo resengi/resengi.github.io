@@ -1,8 +1,8 @@
 import 'dart:js_interop';
 
 import 'package:analytics_toolkit/analytics_toolkit.dart';
-import 'package:flutter/material.dart';
 import 'package:hand_drawn_analytics/hand_drawn_analytics.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:web/web.dart' as web;
 
 import 'chart_theme.dart';

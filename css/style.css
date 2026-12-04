@@ -843,6 +843,11 @@ button:focus-visible,
   font-weight: 500;
 }
 
+/* Empty until js/opensource.js fills in the version from pub.dev. */
+.demo-card-version:empty {
+  display: none;
+}
+
 /* Package description sits between the title row and the phone screen. */
 .demo-card-description {
   margin: 0;

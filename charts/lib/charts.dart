@@ -1,5 +1,5 @@
 import 'package:analytics_toolkit/analytics_toolkit.dart' show DateRangeMode;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:hand_drawn_analytics/hand_drawn_analytics.dart';
 import 'package:hand_drawn_toolkit/hand_drawn_toolkit.dart';
 

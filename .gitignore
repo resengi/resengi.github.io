@@ -1,8 +1,7 @@
-# Flutter build output, produced by CI, not committed
+# Local preview build of the charts app (see charts/README.md)
 /flutter-charts/
-/flutter-examples/
 
-# Flutter project ignores (apply to charts/ and examples/)
+# Flutter project ignores (charts/)
 **/.dart_tool/
 **/build/
 **/.flutter-plugins
